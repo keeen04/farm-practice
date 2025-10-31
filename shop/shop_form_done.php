@@ -71,6 +71,10 @@ for($i=0; $i<$max; $i++)
     $honbun.=$shokei."円\n";
 }
 
+//$sql ='LOCK TABLE dat_sales WRITE,dat_dales_product WRITE';
+//$stmt =$dbh->prepare($sql);
+//$stmt->execute();
+
 $sql ='INSERT INTO dat_sales (code_member,name,email,postal1,postal2,address,tel)VALUES(?,?,?,?,?,?,?)';
 $stmt =$dbh->prepare($sql);
 $data = array();
@@ -100,6 +104,10 @@ $data[] =$kakaku[$i];
 $data[] =$kazu[$i];
 $stmt->execute($data);
 }
+
+//$sql ='UNLOCK TABLE';
+//$stmt=$dbh->prepare($sql);
+//$stmt->execute();
 
 $dbh = null;
 
@@ -137,10 +145,13 @@ mb_send_mail('reishoku0422@gmail.com', $title, $honbun, $header);
 }
 catch(Exception $e)
 {
+    var_dump($e);
     print 'ただいま障害により大変ご迷惑をおかけしております。';
     exit();
 }
 
 ?>
+<br />
+<a href="shop_list.php">商品画面へ</a>
 
 <body>
